@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <circle cx="256" cy="256" r="246" fill="#fff"/>
+  <circle cx="256" cy="256" r="238" fill="#087f78"/>
+  <circle cx="256" cy="256" r="218" fill="#fff"/>
+
+  <g fill="#087f78" stroke="#087f78" stroke-width="3">
+    <ellipse cx="136" cy="124" rx="18" ry="42" transform="rotate(-42 136 124)"/>
+    <ellipse cx="102" cy="164" rx="17" ry="40" transform="rotate(-55 102 164)"/>
+    <ellipse cx="86" cy="214" rx="16" ry="38" transform="rotate(-68 86 214)"/>
+    <ellipse cx="376" cy="124" rx="18" ry="42" transform="rotate(42 376 124)"/>
+    <ellipse cx="410" cy="164" rx="17" ry="40" transform="rotate(55 410 164)"/>
+    <ellipse cx="426" cy="214" rx="16" ry="38" transform="rotate(68 426 214)"/>
+  </g>
+  <g fill="#4f9a20" stroke="#4f9a20" stroke-width="3">
+    <ellipse cx="112" cy="270" rx="16" ry="43" transform="rotate(-78 112 270)"/>
+    <ellipse cx="126" cy="326" rx="16" ry="43" transform="rotate(-58 126 326)"/>
+    <ellipse cx="400" cy="270" rx="16" ry="43" transform="rotate(78 400 270)"/>
+    <ellipse cx="386" cy="326" rx="16" ry="43" transform="rotate(58 386 326)"/>
+  </g>
+  <g fill="none" stroke="#087f78" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M256 394C207 370 167 326 155 275"/>
+    <path d="M256 394C305 370 345 326 357 275"/>
+  </g>
+
+  <text x="256" y="101" fill="#087f78" font-family="Georgia,serif" font-size="58" font-weight="700" text-anchor="middle">GHITU</text>
+  <text x="382" y="101" fill="#e23b3b" font-family="Arial,sans-serif" font-size="58" font-weight="700" text-anchor="middle">+</text>
+
+  <g fill="none" stroke="#263238" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M155 277l20-7 9-18 25 7 19-18 21 10 19-12 30 8 22-18 27 13 17-8 18 16 10 20-12 18-25 8-7 25-23 13-13 27-26 9-29-11-24 5-21-18-15-31-23-8z"/>
+  </g>
+
+  <g stroke-linejoin="round">
+    <path d="M247 178c-35 5-62 33-67 69-6 45 18 89 61 108 28-11 49-35 56-62 9-36-5-77-50-115z" fill="#6eb4dc" stroke="#fff" stroke-width="5"/>
+    <path d="M218 205c-18 19-24 45-14 68 9 22 28 38 51 44-4-29-5-54 4-79 8-21 21-35 38-46-30-14-57-8-79 13z" fill="#8fd0d0" stroke="#fff" stroke-width="4"/>
+    <path d="M260 202c17 8 33 21 44 39 14 24 12 51-3 75-29-5-50-23-60-49-9-23-2-47 19-65z" fill="#4e81bd" stroke="#fff" stroke-width="4"/>
+  </g>
+
+  <g fill="#7ac143" stroke="#fff" stroke-width="4">
+    <ellipse cx="222" cy="303" rx="18" ry="34" transform="rotate(-42 222 303)"/>
+    <ellipse cx="250" cy="318" rx="17" ry="37" transform="rotate(28 250 318)"/>
+  </g>
+  <g fill="#d52f69" stroke="#fff" stroke-width="4">
+    <ellipse cx="291" cy="309" rx="17" ry="38" transform="rotate(-25 291 309)"/>
+    <ellipse cx="318" cy="296" rx="16" ry="34" transform="rotate(35 318 296)"/>
+  </g>
+  <g fill="#f49a25" stroke="#fff" stroke-width="4">
+    <ellipse cx="271" cy="284" rx="16" ry="35" transform="rotate(12 271 284)"/>
+    <ellipse cx="308" cy="265" rx="15" ry="32" transform="rotate(55 308 265)"/>
+  </g>
+
+  <path d="M75 410c45 31 101 48 181 48s136-17 181-48" fill="none" stroke="#087f78" stroke-width="13"/>
+</svg>

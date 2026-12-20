@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600">
+  <rect width="960" height="600" fill="#e6eee9"/>
+  <circle cx="160" cy="120" r="95" fill="#e09f2d" opacity=".25"/>
+  <circle cx="800" cy="110" r="130" fill="#0f6b5f" opacity=".12"/>
+  <rect x="250" y="105" width="460" height="330" rx="20" fill="#fff" stroke="#0f6b5f" stroke-width="14"/>
+  <path d="M310 178h340M310 220h270M310 262h330M310 304h230" stroke="#d8cda9" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="595" cy="357" r="55" fill="#e09f2d"/>
+  <path d="M595 320l13 27 29 4-21 21 5 29-26-14-26 14 5-29-21-21 29-4z" fill="#fff"/>
+  <path d="M480 435v75" stroke="#0f6b5f" stroke-width="16"/>
+  <path d="M380 530l100-20 100 20" fill="none" stroke="#0f6b5f" stroke-width="18" stroke-linecap="round"/>
+  <text x="480" y="555" fill="#315b55" font-family="Arial,sans-serif" font-size="40" font-weight="700" text-anchor="middle">Formation &amp; cohésion</text>
+</svg>
