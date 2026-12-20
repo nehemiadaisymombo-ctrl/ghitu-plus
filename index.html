@@ -294,6 +294,7 @@
         <img
           src="https://kixuztvubtukajdbpddq.supabase.co/storage/v1/object/public/photos/logo.jpg"
           alt="Logo GHITU+"
+          onerror="this.onerror=null;this.src='assets/logo-fallback.svg'"
         />
         <span>GHITU+ AAPEG+</span>
       </a>
@@ -331,6 +332,7 @@
             class="action-img"
             src="https://kixuztvubtukajdbpddq.supabase.co/storage/v1/object/public/photos/action-ecole.jpg"
             alt="Sensibilisation en milieu scolaire"
+            onerror="this.onerror=null;this.src='assets/action-fallback.svg'"
           />
           <h3>Sensibilisation en milieu scolaire</h3>
           <p class="muted">
@@ -343,6 +345,7 @@
             class="action-img"
             src="https://kixuztvubtukajdbpddq.supabase.co/storage/v1/object/public/photos/action-sida.jpg"
             alt="Lutte contre le VIH et accompagnement"
+            onerror="this.onerror=null;this.src='assets/action-fallback.svg'"
           />
           <h3>Lutte contre le VIH &amp; accompagnement</h3>
           <p class="muted">
@@ -355,6 +358,7 @@
             class="action-img"
             src="https://kixuztvubtukajdbpddq.supabase.co/storage/v1/object/public/photos/action-certificats.jpg"
             alt="Formations et cohésion"
+            onerror="this.onerror=null;this.src='assets/action-fallback.svg'"
           />
           <h3>Formations &amp; cohésion</h3>
           <p class="muted">
@@ -689,7 +693,7 @@
           ? ""
           : isVideo(item.image_url)
             ? `<video class="arch-photo" src="${esc(item.image_url)}" controls preload="metadata"></video>`
-            : `<img class="arch-photo" src="${esc(item.image_url)}" alt="${esc(item.titre)}">`;
+            : `<img class="arch-photo" src="${esc(item.image_url)}" alt="${esc(item.titre)}" onerror="this.onerror=null;this.src='assets/action-fallback.svg'">`;
 
         const commentsHtml = (byActu[item.id] || []).map(c =>
           `<p style="margin:6px 0"><strong>${esc(c.auteur)}</strong> : ${esc(c.texte)}</p>`

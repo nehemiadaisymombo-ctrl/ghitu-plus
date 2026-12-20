@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600">
+  <rect width="960" height="600" fill="#e8eee9"/>
+  <circle cx="480" cy="240" r="116" fill="#0f6b5f" opacity=".14"/>
+  <circle cx="480" cy="240" r="82" fill="#e09f2d" opacity=".25"/>
+  <path d="M480 130c-49 0-89 40-89 89 0 66 89 151 89 151s89-85 89-151c0-49-40-89-89-89zm0 132a43 43 0 1 1 0-86 43 43 0 0 1 0 86z" fill="#0f6b5f"/>
+  <text x="480" y="455" fill="#315b55" font-family="Arial,sans-serif" font-size="42" font-weight="700" text-anchor="middle">GHITU+ AAPEG+</text>
+  <text x="480" y="510" fill="#526063" font-family="Arial,sans-serif" font-size="28" text-anchor="middle">Amour - Solidarite - Ecoute</text>
+</svg>
