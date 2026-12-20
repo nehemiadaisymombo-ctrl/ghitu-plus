@@ -426,7 +426,7 @@
       </div>
     </section>
 
-    <!-- Espace admin invisible aux visiteurs (ouvrir avec #admin) -->
+    <!-- Espace admin invisible aux visiteurs (ouvrir avec #admin ou #admis) -->
     <section class="card" id="adminPanel" style="display:none;background:var(--cream)">
       <h3>Espace Administrateurs — GHITU+</h3>
 
@@ -646,7 +646,7 @@
     });
 
     function syncDockVisibility() {
-      const isAdminHash = window.location.hash === "#admin";
+      const isAdminHash = ["#admin", "#admis"].includes(window.location.hash);
       $("adminPanel").style.display = isAdminHash ? "block" : "none";
       $("adminDock").classList.toggle("active", isAdminHash && Boolean(currentRole));
       if (isAdminHash) {
