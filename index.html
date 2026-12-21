@@ -186,7 +186,20 @@
       margin-bottom: 12px;
       background: #ece7dc;
     }
+    /* Photos des actualités : image entière, jamais coupée ni étirée */
+    .arch-photo {
+      aspect-ratio: auto;
+      height: auto;
+      max-height: 70vh;
+      object-fit: contain;
+      object-position: center;
+      background: #f1f4f3;
+    }
     .cert-img { object-position: top; }
+    /* Mode admin (#admin) : seule la page admin est affichée */
+    body.admin-mode main > section:not(#adminPanel) { display: none; }
+    #adminPanel { margin-bottom: 120px; scroll-margin-top: 80px; }
+    .admin-msg { margin: 10px 0 0; font-size: 0.92rem; color: var(--teal-dark); min-height: 1.2em; }
 
     .field { margin-bottom: 12px; }
     .field label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 4px; }
@@ -430,6 +443,7 @@
 
     <section class="card" id="adminPanel" style="display:none;background:var(--cream)">
       <h3>Espace Administrateurs — GHITU+</h3>
+      <p style="margin:0 0 10px"><a href="#top" class="muted">← Retour au site</a></p>
 
       <div id="adminLoginBox">
         <div class="field">
@@ -454,6 +468,8 @@
           <p id="adminWho" class="muted" style="margin:0"></p>
           <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Déconnexion</button>
         </div>
+
+        <div class="admin-msg" id="adminMsg" role="status" aria-live="polite"></div>
 
         <div data-admin-page="publier" style="margin-top:16px">
           <h4>Publier une actualité</h4>
@@ -625,8 +641,17 @@
       window.open(url, "_blank", "noopener,noreferrer");
     });
 
+    function showAdminMsg(text, isError = false) {
+      const el = $("adminMsg");
+      if (!el) return;
+      el.textContent = text;
+      el.style.color = isError ? "#b3261e" : "";
+    }
+
     function setAdminPage(page) {
       currentPage = page;
+      showAdminMsg("");
+      window.scrollTo({ top: 0, behavior: "auto" });
       document.querySelectorAll("[data-admin-page]").forEach(el => {
         el.style.display = el.dataset.adminPage === page ? "block" : "none";
       });
@@ -645,9 +670,10 @@
     function syncDockVisibility() {
       const isAdminHash = window.location.hash === "#admin";
       $("adminPanel").style.display = isAdminHash ? "block" : "none";
+      document.body.classList.toggle("admin-mode", isAdminHash);
       $("adminDock").classList.toggle("active", isAdminHash && Boolean(currentRole));
       if (isAdminHash) {
-        $("adminPanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        window.scrollTo({ top: 0, behavior: "auto" });
       }
     }
     window.addEventListener("hashchange", syncDockVisibility);
@@ -742,14 +768,16 @@
 
         try {
           if (likedSet.has(id)) {
-            await supabase.rpc("retirer_like", { p_id: id, p_token: token });
+            const { error: e1 } = await supabase.rpc("retirer_like", { p_id: id, p_token: token });
+            if (e1) return;
             likedSet.delete(id);
             count = Math.max(0, count - 1);
             likeBtn.classList.remove("liked");
             likeBtn.setAttribute("aria-pressed", "false");
             likeBtn.firstChild.textContent = "♡ ";
           } else {
-            await supabase.rpc("ajouter_like", { p_id: id, p_token: token });
+            const { error: e2 } = await supabase.rpc("ajouter_like", { p_id: id, p_token: token });
+            if (e2) return;
             likedSet.add(id);
             count += 1;
             likeBtn.classList.add("liked");
@@ -884,6 +912,14 @@
     });
 
     async function loadAdminData() {
+      try {
+        await loadAdminDataUnsafe();
+      } catch (err) {
+        showAdminMsg("Erreur de chargement : " + (err?.message || err), true);
+      }
+    }
+
+    async function loadAdminDataUnsafe() {
       const [pendingRes, actusRes] = await Promise.all([
         supabase
           .from("commentaires")
@@ -926,8 +962,9 @@
       adminActusCache = actusRes.data || [];
       const showDelete = canDelete();
 
-      $("historyList").innerHTML = adminActusCache.length
-        ? adminActusCache.map(a => `
+      const published = adminActusCache.filter(a => !a.archive);
+      $("historyList").innerHTML = published.length
+        ? published.map(a => `
             <div class="admin-row">
               <div>
                 <strong>${esc(a.titre)}</strong>
@@ -998,6 +1035,9 @@
             alert("Action refusée : " + error.message);
             return;
           }
+          showAdminMsg(nextVal
+            ? "Publication archivée : elle n'est plus visible sur le site."
+            : "Publication republiée sur le site.");
           await loadAdminData();
           await loadActus();
           return;
@@ -1017,9 +1057,12 @@
           if (filePath) {
             await supabase.storage.from("photos").remove([filePath]).catch(() => {});
           }
+          showAdminMsg("Publication supprimée.");
           await loadAdminData();
           await loadActus();
         }
+      } catch (err) {
+        showAdminMsg("Erreur : " + (err?.message || err), true);
       } finally {
         btn.disabled = false;
       }
